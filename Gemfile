@@ -1,0 +1,3 @@
+source 'https://rubygems.org'
+
+gem 'grpc', github: 'grpc/grpc', submodules: true
