@@ -146,6 +146,48 @@ class VitalEdge
     }
   end
 
+  def create_vertex_identity(schema:, properties:, if_not_exists: false, timeout: nil)
+    ensure_connected!
+
+    request = Vitaledge::V1::CreateVertexIdentityConfigRequest.new(
+      tenant: @tenant,
+      schema: schema,
+      identity_properties: properties,
+      if_not_exists: !!if_not_exists
+    )
+
+    response = @ddl_client.create_vertex_identity(
+      request,
+      metadata: @metadata,
+      deadline: rpc_deadline(timeout)
+    )
+
+    {
+      created: response.created,
+    }
+  end
+
+  def create_edge_identity(schema:, properties:, if_not_exists: false, timeout: nil)
+    ensure_connected!
+
+    request = Vitaledge::V1::CreateEdgeIdentityConfigRequest.new(
+      tenant: @tenant,
+      schema: schema,
+      identity_properties: properties,
+      if_not_exists: !!if_not_exists
+    )
+
+    response = @ddl_client.create_edge_identity(
+      request,
+      metadata: @metadata,
+      deadline: rpc_deadline(timeout)
+    )
+
+    {
+      created: response.created,
+    }
+  end
+
   private
 
   def ensure_connected!

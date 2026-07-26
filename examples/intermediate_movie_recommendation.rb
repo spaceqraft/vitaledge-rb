@@ -119,21 +119,25 @@ end
 
 def ensure_ingest_indexes(client)
   specs = [
-    [:vertex, 'Movie', 'movie_id'],
-    [:vertex, 'User', 'user_id'],
-    [:vertex, 'Genre', 'genre']
+    [:vertex_id, 'Movie', 'movie_id'],
+    [:vertex_id, 'User', 'user_id'],
+    [:vertex_id, 'Genre', 'genre']
   ]
 
   specs.each do |kind, schema, property|
     response =
-      if kind == :vertex
+      if kind == :vertex_id
+        client.create_vertex_id(schema: schema, properties: [property], if_not_exists: true)
+      elsif kind == :edge_id
+        client.create_edge_id(schema: schema, properties: [property], if_not_exists: true)
+      elsif kind == :vertex_index
         client.create_vertex_property_index(schema: schema, property: property, if_not_exists: true)
       else
         client.create_edge_property_index(schema: schema, property: property, if_not_exists: true)
       end
 
     state = response[:created] ? 'created' : 'already exists'
-    puts "Index #{schema}.#{property}: #{state} (indexed_entities=#{response[:indexed_entities]})"
+    puts "Index #{schema}.#{property}: #{state}"
   rescue GRPC::BadStatus => e
     puts "Index #{schema}.#{property}: failed (#{e.class}: #{e.message})"
   end

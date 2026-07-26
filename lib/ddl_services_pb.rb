@@ -17,6 +17,11 @@ module Vitaledge
 
         rpc :CreateVertexPropertyIndex, ::Vitaledge::V1::CreateVertexPropertyIndexRequest, ::Vitaledge::V1::CreateVertexPropertyIndexResponse
         rpc :CreateEdgePropertyIndex, ::Vitaledge::V1::CreateEdgePropertyIndexRequest, ::Vitaledge::V1::CreateEdgePropertyIndexResponse
+        rpc :CreateVertexIdentityConfig, ::Vitaledge::V1::CreateVertexIdentityConfigRequest, ::Vitaledge::V1::CreateVertexIdentityConfigResponse
+        rpc :CreateEdgeIdentityConfig, ::Vitaledge::V1::CreateEdgeIdentityConfigRequest, ::Vitaledge::V1::CreateEdgeIdentityConfigResponse
+        rpc :ListIdentityConfigs, ::Vitaledge::V1::ListIdentityConfigsRequest, ::Vitaledge::V1::ListIdentityConfigsResponse
+        rpc :DeleteVertexIdentityConfig, ::Vitaledge::V1::DeleteVertexIdentityConfigRequest, ::Vitaledge::V1::DeleteVertexIdentityConfigResponse
+        rpc :DeleteEdgeIdentityConfig, ::Vitaledge::V1::DeleteEdgeIdentityConfigRequest, ::Vitaledge::V1::DeleteEdgeIdentityConfigResponse
       end
 
       Stub = Service.rpc_stub_class
